@@ -135,23 +135,6 @@ write_file(
     ],
 )
 
-_SET_KERNEL_DIR_CMD = "KERNEL_DIR=\"{kernel_dir}\"".format(
-    kernel_dir = paths.join(
-        package_relative_label(":x").workspace_root,
-        package_relative_label(":x").package,
-    ),
-)
-
-write_file(
-    name = "set_kernel_dir_build_config",
-    out = "set_kernel_dir_build_config/build.config",
-    content = [
-        _SET_KERNEL_DIR_CMD,
-        "",
-    ],
-    visibility = ["//visibility:public"],  # TODO: This should be private
-)
-
 filegroup(
     name = "common_kernel_sources",
     srcs = glob(
