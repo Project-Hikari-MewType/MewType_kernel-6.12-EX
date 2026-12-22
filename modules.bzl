@@ -84,7 +84,7 @@ _COMMON_GKI_MODULES_LIST = [
     "net/nfc/nfc.ko",
     "net/rfkill/rfkill.ko",
     "net/tipc/tipc.ko",
-    "net/tipc/tipc_diag.ko",
+    "net/tipc/diag.ko",
     "net/vmw_vsock/vmw_vsock_virtio_transport.ko",
 ]
 
@@ -113,6 +113,7 @@ _ARM64_GKI_MODULES_LIST = [
     "fs/efivarfs/efivarfs.ko",
     "fs/pstore/pstore_blk.ko",
     "fs/pstore/pstore_zone.ko",
+    "net/tls/tls.ko",
     "sound/pci/hda/snd-hda-codec-hdmi.ko",
     "sound/soc/generic/snd-soc-audio-graph-card.ko",
     "sound/soc/generic/snd-soc-simple-card-utils.ko",
@@ -226,6 +227,7 @@ def get_kunit_modules_list(arch = None):
 _COMMON_UNPROTECTED_MODULES_LIST = [
     "drivers/block/zram/zram.ko",
     "mm/zsmalloc.ko",
+    "net/tls/tls.ko",
 ]
 
 # buildifier: disable=unnamed-macro
