@@ -974,6 +974,9 @@
   enable_percpu_irq
   errseq_set
   ether_setup
+  eth_header
+  eth_header_cache
+  eth_header_cache_update
   eth_header_parse
   eth_mac_addr
   eth_platform_get_mac_address
