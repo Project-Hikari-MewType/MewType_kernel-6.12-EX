@@ -70,11 +70,10 @@ fs/pstore/pstore_zone
 kernel/kheaders
 kernel/time/time_test
 lib/crypto/libarc4
-lib/kunit/kunit
 lib/kunit/kunit-example-test
 lib/kunit/kunit-test
+lib/kunit/kunit
 lib/kunit/platform-test
-mm/kfence/kfence_test
 net/6lowpan/6lowpan
 net/6lowpan/nhc_dest
 net/6lowpan/nhc_fragment
@@ -89,10 +88,10 @@ net/9p/9pnet_fd
 net/bluetooth/bluetooth
 net/bluetooth/hidp/hidp
 net/bluetooth/rfcomm/rfcomm
-net/can/can
 net/can/can-bcm
 net/can/can-gw
 net/can/can-raw
+net/can/can
 net/core/dev_addr_lists_test
 net/ieee802154/6lowpan/ieee802154_6lowpan
 net/ieee802154/ieee802154
