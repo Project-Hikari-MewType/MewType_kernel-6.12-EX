@@ -34,6 +34,10 @@ DECLARE_HOOK(android_vh_mmc_gpio_cd_irqt,
 	TP_PROTO(struct mmc_host *host),
 	TP_ARGS(host));
 
+DECLARE_HOOK(android_vh_mmc_update_mmc_queue,
+	TP_PROTO(struct mmc_card *card, struct mmc_queue *mq),
+	TP_ARGS(card, mq));
+
 #endif /* _TRACE_HOOK_MMC_H */
 /* This part must be outside protection */
 #include <trace/define_trace.h>
