@@ -3410,6 +3410,18 @@ unsigned long pcpu_nr_pages(void)
 }
 EXPORT_SYMBOL_GPL(pcpu_nr_pages);
 
+/**
+ * pcpu_static_start - address of the kernel static percpu area
+ *
+ * Return the link-time start address of the kernel's static percpu area,
+ * which is added to per_cpu_offset() to form the per-CPU runtime base.
+ */
+unsigned long pcpu_static_start(void)
+{
+	return (unsigned long)__per_cpu_start;
+}
+EXPORT_SYMBOL_GPL(pcpu_static_start);
+
 /*
  * Percpu allocator is initialized early during boot when neither slab or
  * workqueue is available.  Plug async management until everything is up
