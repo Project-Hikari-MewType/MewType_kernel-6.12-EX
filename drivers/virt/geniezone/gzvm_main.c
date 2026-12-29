@@ -275,6 +275,9 @@ static int gzvm_query_destroy_batch_pages(void)
 	ret = gzvm_arch_query_destroy_batch_pages(&cap, NULL);
 	if (!ret)
 		gzvm_drv.destroy_batch_pages = cap.args[0];
+
+	if (ret == -EINVAL || ret == -EOPNOTSUPP)
+		return 0;
 	return ret;
 }
 
@@ -301,25 +304,35 @@ static int gzvm_drv_probe(struct platform_device *pdev)
 
 	ret = gzvm_drv_irqfd_init();
 	if (ret)
-		return ret;
+		goto err_misc;
 
 	ret = gzvm_drv_debug_init();
 	if (ret)
-		return ret;
+		goto err_irqfd;
 
 	ret = gzvm_drv_sysfs_init();
 	if (ret)
-		return ret;
+		goto err_debug;
 
 	ret = gzvm_query_hyp_batch_pages();
 	if (ret)
-		return ret;
+		goto err_sysfs;
 
 	ret = gzvm_query_destroy_batch_pages();
 	if (ret)
-		return ret;
+		goto err_sysfs;
 
 	return 0;
+
+err_sysfs:
+	gzvm_drv_sysfs_exit();
+err_debug:
+	gzvm_drv_debug_exit();
+err_irqfd:
+	gzvm_drv_irqfd_exit();
+err_misc:
+	misc_deregister(&gzvm_dev);
+	return ret;
 }
 
 static void gzvm_drv_remove(struct platform_device *pdev)
